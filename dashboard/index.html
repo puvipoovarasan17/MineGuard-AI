@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineGuard AI — Surface Safety & Rescue Command Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js for Historical Telemetry Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="logo-box">
+        <span class="shield-icon">🛡️</span>
+        <h1>MineGuard AI <span class="badge">SURFACE COMMAND v2.4</span></h1>
+      </div>
+      <div class="system-status">
+        <span class="status-dot green"></span> LoRa Gateway: <strong>ONLINE</strong>
+        <span class="status-dot green" style="margin-left:15px;"></span> Rover Watchdog: <strong>ARMED</strong>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      <!-- Status Cards -->
+      <section class="card summary-card">
+        <h3>Mine Atmospheric Safety Index</h3>
+        <div class="risk-badge" id="mainRiskBadge">SAFE</div>
+        <p id="riskRationale">All 4 monitoring sections within atmospheric baseline limits.</p>
+      </section>
+
+      <section class="card metrics-card">
+        <h3>Live Environmental Telemetry (Node 03)</h3>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="label">Methane (CH4)</span>
+            <span class="value" id="ch4Val">18.4 <small>ppm</small></span>
+          </div>
+          <div class="metric-item">
+            <span class="label">Carbon Monoxide (CO)</span>
+            <span class="value" id="coVal">6.1 <small>ppm</small></span>
+          </div>
+          <div class="metric-item">
+            <span class="label">Temperature</span>
+            <span class="value" id="tempVal">29.2 <small>°C</small></span>
+          </div>
+          <div class="metric-item">
+            <span class="label">Humidity</span>
+            <span class="value" id="humVal">64.0 <small>%</small></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Tunnel Localization Map -->
+      <section class="card map-card">
+        <h3>Underground Tunnel Section Localization</h3>
+        <div class="tunnel-map">
+          <div class="tunnel-node active" id="node1">
+            <div class="node-icon">📡</div>
+            <strong>NODE 01</strong>
+            <span>Main Portal</span>
+          </div>
+          <div class="tunnel-connector"></div>
+          <div class="tunnel-node active" id="node2">
+            <div class="node-icon">📡</div>
+            <strong>NODE 02</strong>
+            <span>Central Junction</span>
+          </div>
+          <div class="tunnel-connector"></div>
+          <div class="tunnel-node warning" id="node3">
+            <div class="node-icon">📡</div>
+            <strong>NODE 03</strong>
+            <span>Tunnel Section B</span>
+          </div>
+          <div class="tunnel-connector"></div>
+          <div class="tunnel-node active" id="node4">
+            <div class="node-icon">📡</div>
+            <strong>NODE 04</strong>
+            <span>Rescue Zone</span>
+          </div>
+        </div>
+        <p class="localization-note">📍 <strong>ROVER01 Location:</strong> Proximity proximity confirmed near <em>NODE 03 (Tunnel Section B)</em>.</p>
+      </section>
+
+      <!-- Rescue Rover Control Terminal -->
+      <section class="card rover-control-card">
+        <h3>Rescue Rover Teleoperation</h3>
+        <div class="rover-pad">
+          <button class="btn btn-ctrl" onclick="sendRoverCommand('FORWARD')">▲ FORWARD</button>
+          <div class="btn-row">
+            <button class="btn btn-ctrl" onclick="sendRoverCommand('LEFT')">◄ LEFT</button>
+            <button class="btn btn-danger" onclick="sendRoverCommand('STOP')">🛑 STOP</button>
+            <button class="btn btn-ctrl" onclick="sendRoverCommand('RIGHT')">RIGHT ►</button>
+          </div>
+          <button class="btn btn-ctrl" onclick="sendRoverCommand('BACKWARD')">▼ BACKWARD</button>
+        </div>
+        <p class="failsafe-alert">⚠️ Failsafe Active: Rover motors halt automatically if LoRa heartbeat drops for >3s.</p>
+      </section>
+    </main>
+
+    <!-- Historical Analytics Chart -->
+    <section class="card chart-card">
+      <h3>Atmospheric Telemetry Trends (Last 60 Minutes)</h3>
+      <canvas id="telemetryChart" height="90"></canvas>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
